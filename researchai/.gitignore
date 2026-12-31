@@ -7,10 +7,21 @@ backend/.env
 # deps & build
 frontend/node_modules/
 frontend/.next/
+frontend/*.tsbuildinfo
 backend/__pycache__/
 backend/**/__pycache__/
 backend/**/*.pyc
 backend/.pytest_cache/
+backend/.venv/
+backend/venv/
+
+# Database files — never commit
+backend/*.db
+backend/*.db-shm
+backend/*.db-wal
+
+# Artifacts & experiment outputs
+backend/artifacts/
 
 # OS
 .DS_Store

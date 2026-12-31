@@ -1,0 +1,388 @@
+﻿@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   DARK THEME (dashboard) — original tokens, untouched
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --bg: #080c10;
+  --surface: #0e1318;
+  --surface2: #141a21;
+  --border: #1e2d3d;
+  --border2: #243447;
+  --text: #e2eaf3;
+  --muted: #6b7f94;
+  --muted2: #4a5a6a;
+  --teal: #00d4aa;
+  --teal2: #00b894;
+  --teal-dim: #00d4aa14;
+  --teal-glow: #00d4aa30;
+  --purple: #a78bfa;
+  --purple-dim: #a78bfa14;
+  --blue: #38bdf8;
+  --red: #f87171;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   LIGHT THEME (landing page + login)
+   Applied via data-theme="light" on <body>
+   ───────────────────────────────────────────────────────────── */
+[data-theme="light"] {
+  /* Backgrounds */
+  --bg:       #f5f3ef;   /* warm off-white parchment */
+  --surface:  #ffffff;
+  --surface2: #f0ede8;
+
+  /* Borders */
+  --border:   #ddd9d2;
+  --border2:  #c9c4bc;
+
+  /* Text */
+  --text:     #1a1917;   /* near-black, warm undertone */
+  --muted:    #6b6760;
+  --muted2:   #9b9690;
+
+  /* Accent — deep academic teal/ink */
+  --accent:        #0d6e5c;   /* deep teal, credible */
+  --accent-hover:  #0a5a4c;
+  --accent-dim:    rgba(13, 110, 92, 0.08);
+  --accent-glow:   rgba(13, 110, 92, 0.18);
+
+  /* Reuse teal variables so shared components still work */
+  --teal:      #0d6e5c;
+  --teal2:     #0a5a4c;
+  --teal-dim:  rgba(13, 110, 92, 0.08);
+  --teal-glow: rgba(13, 110, 92, 0.18);
+  --purple:    #5c4fa8;
+  --purple-dim: rgba(92, 79, 168, 0.08);
+  --blue:      #1d6fa8;
+  --red:       #c0392b;
+
+  /* Typography scale */
+  --font-display: "Georgia", "Times New Roman", serif;
+  --font-body:    system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --font-mono:    "SFMono-Regular", "Consolas", "Liberation Mono", monospace;
+
+  /* Spacing rhythm */
+  --section-gap: 8rem;
+  --container:   1120px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   BASE RESET
+   ───────────────────────────────────────────────────────────── */
+* { box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[data-theme="light"] body,
+[data-theme="light"] {
+  font-family: var(--font-body);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   DARK THEME UI COMPONENTS (dashboard unchanged)
+   ───────────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  transition: border-color 0.2s;
+}
+.card-hover:hover { border-color: var(--border2); }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--teal), var(--teal2));
+  color: #080c10;
+  font-weight: 700;
+  font-size: 0.875rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: 9px;
+  transition: all 0.2s;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  border: none;
+}
+.btn-primary:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px var(--teal-glow);
+}
+.btn-primary:active  { transform: translateY(0); }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.btn-ghost {
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  font-size: 0.875rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: 9px;
+  transition: all 0.2s;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  background: transparent;
+}
+.btn-ghost:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-dim); }
+
+input, textarea, select {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 9px;
+  padding: 0.65rem 1rem;
+  width: 100%;
+  outline: none;
+  font-size: 0.875rem;
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input::placeholder, textarea::placeholder { color: var(--muted2); }
+input:focus, textarea:focus, select:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px var(--teal-dim);
+}
+select option { background: var(--surface2); }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 99px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.badge-teal   { background: var(--teal-dim);   color: var(--teal);   border: 1px solid var(--teal-glow); }
+.badge-purple { background: var(--purple-dim);  color: var(--purple); border: 1px solid #a78bfa30; }
+.badge-blue   { background: #38bdf814;          color: var(--blue);   border: 1px solid #38bdf830; }
+
+.step-banner {
+  background: linear-gradient(135deg, var(--teal-dim), var(--purple-dim));
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 99px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.35s ease forwards; }
+
+@keyframes pulse-teal {
+  0%, 100% { box-shadow: 0 0 0 0 var(--teal-glow); }
+  50%       { box-shadow: 0 0 0 6px transparent; }
+}
+.pulse-teal { animation: pulse-teal 2s infinite; }
+
+.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ─────────────────────────────────────────────────────────────
+   LIGHT THEME — LANDING PAGE SPECIFIC UTILITIES
+   ───────────────────────────────────────────────────────────── */
+
+/* Overrides for shared components when inside light theme */
+[data-theme="light"] input,
+[data-theme="light"] textarea,
+[data-theme="light"] select {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+[data-theme="light"] input:focus,
+[data-theme="light"] textarea:focus,
+[data-theme="light"] select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+/* Landing nav */
+.land-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 3.5rem;
+  background: rgba(245, 243, 239, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+
+/* Landing CTA buttons */
+.land-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  padding: 0.7rem 1.75rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.15s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.land-cta-primary:hover   { background: var(--accent-hover); transform: translateY(-1px); }
+.land-cta-primary:active  { transform: translateY(0); }
+.land-cta-primary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.land-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  padding: 0.7rem 1.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--border2);
+  cursor: pointer;
+  transition: border-color 0.18s, color 0.18s, background 0.18s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.land-cta-secondary:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+.land-cta-secondary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Divider */
+.land-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  margin: 0;
+}
+
+/* Step label */
+.land-step-label {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Overline text */
+.land-overline {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Feature number */
+.land-feature-num {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--border2);
+  user-select: none;
+}
+
+/* Workflow connector line */
+.workflow-line {
+  width: 1px;
+  height: 3rem;
+  background: linear-gradient(to bottom, var(--border2), transparent);
+  margin: 0 auto;
+}
+
+/* Paper card (demo) */
+.demo-paper-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  transition: border-color 0.18s;
+}
+.demo-paper-card:hover { border-color: var(--border2); }
+.demo-paper-card.selected {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+
+/* Gap chip */
+.demo-gap-chip {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.5rem 0.875rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* Section number in large editorial sections */
+.section-eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Login card */
+.auth-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .fade-up, .pulse-teal { animation: none; }
+  .land-cta-primary:hover,
+  .land-cta-secondary:hover,
+  .btn-primary:hover { transform: none; }
+}
